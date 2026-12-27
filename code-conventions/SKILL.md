@@ -26,7 +26,11 @@ Conventions shared by all projects. Priority: 1. this file, 2. the project (CLAU
 
 ### Structure
 
-- Shared code imports nothing from feature code.
+- Shared code imports nothing from feature code, and features do not import from each other. Only the entry point that assembles the app imports many features.
+- A folder contains either features plus `shared/`, or kinds (`dtos/`, `helpers/`, `types/`, ...) plus classes. Never both: split by feature first, by kind only inside a feature or `shared/`.
+- A `shared/` folder that contains modules (`http/`, `metrics/`, ...) follows the same rule: code used by many of its modules goes to `common/` next to them (`src/shared/common/helpers/`), never to `shared/shared/`. Modules inside `shared/` may import each other, without cycles.
+- A file lives in the only feature that uses it. Once a second feature imports it, move it to `shared/` of their nearest common parent folder; when one user is left, move it back.
+- A file with DTOs or types serves one feature. Split a file whose types belong to different features.
 - When renaming or moving a file, update its imports and move its test file to the matching path.
 
 ### Tests
@@ -68,7 +72,7 @@ A type used in one class only stays in that class file, not exported. Once anoth
 - Logic in classes, one class per file. Plain functions only as small stateless helpers.
 - Inject dependencies through constructor params with default values, without `readonly`.
 - Services shared across the app are singletons, read through `getInstance()`.
-- Shared code lives in `src/shared/`, feature code in `src/modules/`, `src/sites/`, ...
+- App-wide shared code lives in `src/shared/`, code shared by parts of one feature in that feature's `shared/`, feature code in `src/modules/`, `src/sites/`, ...
 
 #### Tests
 
