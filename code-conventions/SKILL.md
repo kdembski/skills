@@ -54,14 +54,22 @@ The same in every TypeScript backend project. Skip this section for other code. 
 
 #### Naming and file layout
 
-| Element                                                | Folder                       | File name                                  | Example                  |
-| ------------------------------------------------------ | ---------------------------- | ------------------------------------------ | ------------------------ |
-| Class                                                  | its layer (`services/`, ...) | PascalCase, class name                     | `UserService.ts`         |
-| Utility class                                          | `utils/`                     | PascalCase, class name                     | `ConcurrencyQueue.ts`    |
-| Helper: simple stateless function                      | `helpers/`                   | kebab-case                                 | `format-date.ts`         |
-| Interface that classes implement                       | `interfaces/`                | PascalCase, interface name with suffix `I` | `RepositoryI.ts`         |
-| DTO: request/response body, create/update/select input | `dtos/`                      | PascalCase with suffix `Dtos`              | `UserDtos.ts`            |
-| Other plain type                                       | `types/`                     | kebab-case with suffix `.types.ts`         | `date-range.types.ts`    |
+| Element                                                  | Folder          | File name                                  | Example                  |
+| -------------------------------------------------------- | --------------- | ------------------------------------------ | ------------------------ |
+| Router: maps paths to controller methods                 | `routes/`       | PascalCase with suffix `Router`            | `UserRouter.ts`          |
+| Controller: reads the request, calls services, responds  | `controllers/`  | PascalCase with suffix `Controller`        | `UserController.ts`      |
+| Middleware: handles requests before or around the routes | `shared/http/`  | PascalCase with suffix `Middleware`        | `ApiTokenMiddleware.ts`  |
+| Service: business logic, joins repositories and services | `services/`     | PascalCase, usually with suffix `Service`  | `UserService.ts`         |
+| Cron service: runs a job on a schedule                   | `cron/`         | PascalCase with suffix `CronService`       | `CleanupCronService.ts`  |
+| Repository: the only place with database queries         | `repositories/` | PascalCase with suffix `Repository`        | `UserRepository.ts`      |
+| Mapper: converts one data shape to another, no I/O       | `mappers/`      | PascalCase with suffix `Mapper`            | `UserCreateMapper.ts`    |
+| Validator: checks input, no I/O                          | `validators/`   | PascalCase with suffix `Validator`         | `UserValidator.ts`       |
+| Builder: composes a message, report or prompt, no I/O    | `builders/`     | PascalCase with suffix `Builder`           | `AlertMessageBuilder.ts` |
+| Utility class: generic, no business logic                | `utils/`        | PascalCase, class name                     | `ConcurrencyQueue.ts`    |
+| Helper: simple stateless function                        | `helpers/`      | kebab-case                                 | `format-date.ts`         |
+| Interface that classes implement                         | `interfaces/`   | PascalCase, interface name with suffix `I` | `RepositoryI.ts`         |
+| DTO: request/response body, create/update/select input   | `dtos/`         | PascalCase with suffix `Dtos`              | `UserDtos.ts`            |
+| Other plain type                                         | `types/`        | kebab-case with suffix `.types.ts`         | `date-range.types.ts`    |
 
 A DTO name ends with `Dto`; shapes nested in a DTO stay in its file, without the suffix.
 
