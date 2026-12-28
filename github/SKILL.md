@@ -59,21 +59,32 @@ Issues hold the tasks to do: features, bugs, chores.
 
 - <endpoint or behaviour that can be checked>.
 - <tests to add or update, of the kinds the repo has>; all checks the repo runs still pass.
+
+## Related issues
+
+- #<number> – <how it relates: blocks, blocked by, same area, follow-up>.
 ```
+
+Skip `Related issues` when the search in the flow below finds none.
 
 ### Flow
 
 1. The user gives a topic and asks to create an issue.
 2. Analyse the topic in the code: every place the change reaches.
-3. Propose the title, label and body in the chat.
-4. Ask about open design decisions.
-5. After every change (design answers, corrections), show the full proposal again: title, label and body.
-6. Create the issue only after the user explicitly accepts the latest proposal. Answers to design questions are not acceptance.
+3. Search the existing issues, open and closed, with a few different keywords (feature name, file or class names, synonyms), and read the likely matches:
+   - An open issue with a similar scope: do not propose a new one. Name it, say what it lacks, and propose extending it: its full body with the new scope merged in and nothing existing lost, plus the new title when the old one no longer fits. The user decides between extending it and a separate issue.
+   - Issues that are connected but have a different scope, and closed ones with a similar scope: list them under `Related issues` in the body.
+4. Propose the title, label and body in the chat.
+5. Ask about open design decisions.
+6. After every change (design answers, corrections), show the full proposal again: title, label and body.
+7. Create or edit the issue only after the user explicitly accepts the latest proposal. Answers to design questions are not acceptance.
 
 ```bash
 gh issue list --state open
+gh issue list --state all --search "<keywords>"
 gh issue view <number> --comments
 gh issue create --title "<title>" --body-file <file> --label <label>
+gh issue edit <number> --title "<title>" --body-file <file>
 gh issue comment <number> --body-file <file>
 gh issue close <number> --comment "<reason>"
 ```
