@@ -1,6 +1,6 @@
 ---
 name: code-conventions
-description: Use when writing, adding, moving, renaming or refactoring code, before creating or naming a file, class, function, interface, DTO or type - especially in TypeScript backends.
+description: Use when writing, adding, moving, renaming or refactoring code, before creating or naming a file, class, function, interface, DTO or type, or styling UI - especially in TypeScript backends and frontends.
 ---
 
 # Code conventions
@@ -86,3 +86,9 @@ A type used in one class only stays in that class file, not exported. Once anoth
 
 - Unit tests in `tests/unit/`: `src/a/X.ts` has `tests/unit/a/X.test.ts`.
 - Fakes and factories in `tests/support/`.
+
+### Frontend
+
+#### Styling
+
+- Space elements inside a container with `gap` on the container, preferred over margins on the elements.
