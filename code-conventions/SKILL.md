@@ -16,7 +16,7 @@ Conventions shared by all projects. Priority: 1. this file, 2. the project (CLAU
 - Named constants or enums instead of magic numbers and strings.
 - Guard clauses and early returns instead of deep nesting. No `else if`, no `else` after a return.
 - A blank line between consecutive logical steps of a function body; a guard `if` stays with the value it checks.
-- Comments: max 2 lines, only what the code hides, no why.
+- Comments: max 2 lines, only concrete facts about the code that are not directly visible in it. Never the reason for the code or the change; that goes to the commit message or the issue.
 - Comments and error messages in English.
 
 ### Naming
