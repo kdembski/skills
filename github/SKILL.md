@@ -1,6 +1,6 @@
 ---
 name: github
-description: Use when asked to open, update, review or merge a pull request, to create, read or close an issue, or for anything else on GitHub through the gh CLI.
+description: Use when asked to open, update, review or merge a pull request, to create, read or close an issue, to write a commit message, or for anything else on GitHub through the gh CLI.
 ---
 
 # GitHub
@@ -13,14 +13,19 @@ Run `gh auth status` first; when it fails, stop and pass its message to the user
 - No attribution anywhere on GitHub: no "Generated with Claude Code" line, no `Co-Authored-By`, no AI mention in PRs, issues or comments.
 - Never force-push, delete branches or edit repo settings unless the user asks.
 
+## Commit messages
+
+- Subject: what changed, in the format the project sets.
+- Body, after a blank line: the reason for the change, 1–2 sentences. Only a reason the user gave or the code, issue or conversation shows; when there is none, skip the body and never invent one.
+
 ## Pull requests
 
 Open PRs only from `dev` to the default branch, `<base>` below: `git fetch`, then `git symbolic-ref --short refs/remotes/origin/HEAD` (prints `origin/<base>`). Push `dev` first.
 
 No `dev` in the repo (`git ls-remote --heads origin dev` prints nothing and there is no local `dev`): ignore the `dev` rules. Open the PR from the current working branch, use it in place of `dev` in the commands below, and skip the step after merging. Never create `dev` yourself.
 
-- Title: plain. With one commit in `git log origin/<base>..dev`, its commit message; with more, a short summary of them.
-- Body: only the list of commit messages from `git log origin/<base>..dev --reverse --format="- %s"`, nothing appended.
+- Title: plain. With one commit in `git log origin/<base>..dev`, its commit subject; with more, a short summary of them.
+- Body: only the list of commit subjects from `git log origin/<base>..dev --reverse --format="- %s"`, nothing appended.
 - After merging, bring the merge commit back to `dev` without a PR: `git fetch`, then on `dev` `git merge --ff-only origin/<base>` and `git push origin dev`. When the fast-forward fails (`dev` got new commits meanwhile), stop and ask the user.
 
 ```bash
@@ -49,6 +54,10 @@ Issues hold the tasks to do: features, bugs, chores.
 
 <the change and its rules, 1–3 sentences>
 
+## Why
+
+<the reason for the change, 1–3 sentences>
+
 ## Where
 
 - `<path>:<line>` – <what changes there>.
@@ -64,6 +73,8 @@ Issues hold the tasks to do: features, bugs, chores.
 
 - #<number> – <how it relates: blocks, blocked by, same area, follow-up>.
 ```
+
+Skip `Why` when neither the user nor the code gives a reason; never invent one.
 
 Skip `Related issues` when the search in the flow below finds none.
 
