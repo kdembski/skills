@@ -19,18 +19,10 @@ Conventions shared by all projects. Priority: 1. this file, 2. the project (CLAU
 - Comments: max 2 lines, only concrete facts about the code that are not directly visible in it. Never the reason for the code or the change; that goes to the commit message or the issue.
 - Comments and error messages in English.
 
-### Naming
-
-- Method names do not repeat the class name.
-- Methods that read and return data start with `get`.
-
 ### Structure
 
 - Shared code imports nothing from feature code, and features do not import from each other. Only the entry point that assembles the app imports many features.
-- A folder contains either features plus `shared/`, or kinds (`dtos/`, `helpers/`, `types/`, ...) plus classes. Never both: split by feature first, by kind only inside a feature or `shared/`.
-- A `shared/` folder that contains modules (`http/`, `metrics/`, ...) follows the same rule: code used by many of its modules goes to `common/` next to them (`src/shared/common/helpers/`), never to `shared/shared/`. Modules inside `shared/` may import each other, without cycles.
 - A file lives in the only feature that uses it. Once a second feature imports it, move it to `shared/` of their nearest common parent folder; when one user is left, move it back.
-- A file with DTOs or types serves one feature. Split a file whose types belong to different features.
 - When renaming or moving a file, update its imports and move its test file to the matching path.
 
 ### Tests
@@ -75,12 +67,18 @@ A DTO name ends with `Dto`; shapes nested in a DTO stay in its file, without the
 
 A type used in one class only stays in that class file, not exported. Once another file imports it, move it to the folder from the table.
 
+- Method names do not repeat the class name.
+- Methods that read and return data start with `get`.
+
 #### Structure
 
 - Logic in classes, one class per file. Plain functions only as small stateless helpers.
 - Inject dependencies through constructor params with default values, without `readonly`.
 - Services shared across the app are singletons, read through `getInstance()`.
 - App-wide shared code lives in `src/shared/`, code shared by parts of one feature in that feature's `shared/`, feature code in `src/modules/`, `src/sites/`, ...
+- A folder contains either features plus `shared/`, or kinds (`dtos/`, `helpers/`, `types/`, ...) plus classes. Never both: split by feature first, by kind only inside a feature or `shared/`.
+- A `shared/` folder that contains modules (`http/`, `metrics/`, ...) follows the same rule: code used by many of its modules goes to `common/` next to them (`src/shared/common/helpers/`), never to `shared/shared/`. Modules inside `shared/` may import each other, without cycles.
+- A file with DTOs or types serves one feature. Split a file whose types belong to different features.
 
 #### Tests
 
@@ -88,6 +86,15 @@ A type used in one class only stays in that class file, not exported. Once anoth
 - Fakes and factories in `tests/support/`.
 
 ### Frontend
+
+#### Structure
+
+- A folder contains either features plus `shared/`, or kinds (`components/`, `composables/` or `hooks/`, `types/`, ...). Never both: split by feature first, by kind only inside a feature or `shared/`.
+- A file with types (props, API responses, form values) serves one feature. Split a file whose types belong to different features.
+- Logic with a clear boundary (own state, one concern) lives in its own file, not inside the component. Use the framework's unit for it: a composable in Vue, a custom hook in React.
+- Logic needed by more than one component is extracted once and reused, never copied.
+- Split large components: a part with its own responsibility becomes a separate component, local to the feature when only that feature uses it, in `shared/` once a second one does.
+- Basic UI components with no business logic, usable in any feature (button, input), go straight to the top-level `src/shared/components/`, even while only one feature uses them.
 
 #### Styling
 
